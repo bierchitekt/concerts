@@ -38,7 +38,6 @@ public class TollwoodService {
     public static final String VENUE_NAME = TOLLWOOD.getName();
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy").localizedBy(GERMAN);
 
-
     public List<ConcertDTO> getConcerts() {
         log.info("getting {} concerts", VENUE_NAME);
 
@@ -56,6 +55,9 @@ public class TollwoodService {
                 LocalDateTime dateAndTime;
                 try {
                     String text = event.select("h4.subline").text();
+                    if(text.isEmpty()) {
+                        continue;
+                    }
                     date = LocalDate.parse(text.substring(0, 10), formatter);
                     dateAndTime = LocalDateTime.of(date, LocalTime.parse(text.substring(13, 18)));
                 } catch (DateTimeParseException e) {
